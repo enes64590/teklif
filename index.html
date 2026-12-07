@@ -1,100 +1,286 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>Senin için</title>
-<style>
-:root{color-scheme:dark;--b:#3b4cff;--p:#ff4fa3}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
-body{background:radial-gradient(120% 80% at 50% 0,#1b1240 0,#07040f 60%,#000 100%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden}
-.top{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:16px 20px 8px}
-.top img{max-width:100%;max-height:100%;object-fit:contain;border-radius:20px;box-shadow:0 0 40px rgba(255,79,163,.28),0 0 70px rgba(59,76,255,.25)}
-.panel{margin:0 14px 14px;padding:14px 16px 12px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
-.prog{height:5px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--p))}
-.times{display:flex;justify-content:space-between;font-size:12px;color:#b8aedc;margin:6px 2px 8px}
-.ctl{display:flex;align-items:center;justify-content:center;gap:18px}
-.ib{width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px}
-.ib.big{width:66px;height:66px;font-size:26px;background:linear-gradient(135deg,var(--b),var(--p));box-shadow:0 6px 20px rgba(255,79,163,.35)}
-.ib:active{transform:scale(.92)}
-.vol{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:16px}
-.vol input{flex:1;accent-color:var(--p);height:24px}
-.sur{width:100%;margin-top:12px;padding:15px;border:0;border-radius:16px;font-size:18px;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--b),var(--p))}
-.sur:disabled{background:rgba(255,255,255,.1);color:#7f759f}
-.sur.on{animation:pu 1.6s ease-in-out infinite}
-@keyframes pu{50%{transform:scale(1.03)}}
-.note{margin:8px 0 0;text-align:center;font-size:12px;color:#9b91bd;min-height:15px}
-#ov{position:fixed;inset:0;background:#000;display:none;z-index:9}
-#ov.on{display:block}
-#ov video{width:100%;height:100%;object-fit:contain;background:#000}
-#x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:20px}
-@media (prefers-reduced-motion:reduce){.sur.on{animation:none}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sana Özel</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0d0d12;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .kart {
+            width: 100%;
+            max-width: 390px;
+            background: #171721;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            border: 1px solid #262636;
+        }
+
+        .foto {
+            width: 100%;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .kontrol-paneli {
+            background: #20202e;
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        .sure-alani {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #a0a0b8;
+            margin-bottom: 12px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: #ff4d79;
+            height: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .buton-grubu {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .oynat-btn {
+            background: #ff4d79;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .oynat-btn:active {
+            transform: scale(0.96);
+        }
+
+        .ses-alani {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .surpriz-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            background: #2c2c3e;
+            color: #6c6c85;
+            cursor: not-allowed;
+            transition: all 0.3s ease;
+        }
+
+        .surpriz-btn.aktif {
+            background: linear-gradient(135deg, #ff4d79, #ff758c);
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 121, 0.4);
+        }
+
+        .surpriz-btn.aktif:active {
+            transform: scale(0.97);
+        }
+
+        .bilgi-notu {
+            margin-top: 8px;
+            font-size: 11px;
+            color: #8a8aa3;
+        }
+
+        /* Video Modalı */
+        .video-pencere {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.94);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .video-pencere video {
+            width: 100%;
+            max-width: 420px;
+            max-height: 80vh;
+            border-radius: 14px;
+            background: #000;
+        }
+
+        .kapat-btn {
+            margin-top: 15px;
+            background: #2a2a38;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-<div class="top"><img src="/_blob/e49c6de384efd138362ba642c1ec8252" alt="" decoding="async"></div>
 
-<div class="panel">
-  <div class="prog"><i id="f"></i></div>
-  <div class="times"><span id="c">0:00</span><span id="d">--:--</span></div>
-  <div class="ctl">
-    <button class="ib" id="rs" type="button" aria-label="Başa sar">⏮</button>
-    <button class="ib big" id="pl" type="button" aria-label="Oynat veya duraklat">▶</button>
-    <button class="ib" id="mu" type="button" aria-label="Sesi kapat">🔊</button>
-  </div>
-  <div class="vol" id="vr"><span>🔈</span><input id="v" type="range" min="0" max="1" step="0.05" value="1" aria-label="Ses"><span>🔊</span></div>
-  <button class="sur" id="su" type="button" disabled>🎁 Sürpriz</button>
-  <p class="note" id="n">Sürpriz butonu şarkı bitince aktif olacak 💜</p>
-</div>
+    <div class="kart">
+        <!-- Fotoğraf -->
+        <img src="foto.jpg" alt="Fotoğraf" class="foto">
 
-<div id="ov"><button id="x" type="button" aria-label="Kapat">✕</button><video id="vd" playsinline controls preload="none" src="/_blob/9eee83d15e4d73eb22592a8c517ce9f9"></video></div>
-<audio id="a" preload="none" src="/_blob/dec54f79b7c061163b855d5142302d86"></audio>
+        <!-- Müzik Kontrol Paneli -->
+        <div class="kontrol-paneli">
+            <div class="sure-alani">
+                <span id="gecenSure">0:00</span>
+                <input type="range" id="ilerlemeCubugu" value="0" min="0" max="100">
+                <span id="toplamSure">0:00</span>
+            </div>
 
-<script>
-(function(){
-function g(i){return document.getElementById(i)}
-var a=g('a'),pl=g('pl'),f=g('f'),c=g('c'),d=g('d'),n=g('n'),su=g('su'),ov=g('ov'),vd=g('vd'),v=g('v'),mu=g('mu'),done=false;
-function t(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
-function msg(s){n.textContent=s}
+            <div class="buton-grubu">
+                <button class="oynat-btn" id="oynatDurdurBtn">▶ Başlat</button>
+                <div class="ses-alani">
+                    <span>🔊</span>
+                    <input type="range" id="sesCubugu" min="0" max="1" step="0.05" value="1">
+                </div>
+            </div>
+        </div>
 
-/* iPhone'da tarayıcı ses çubuğunu kabul etmez: gizle, telefon tuşlarını kullansın */
-try{a.volume=0.5;if(a.volume!==0.5){g('vr').style.display='none';mu.style.display='none'}a.volume=1}catch(e){}
+        <!-- Sürpriz Butonu ve Bilgi Yazısı -->
+        <button class="surpriz-btn" id="surprizBtn" disabled>🔒 Sürpriz</button>
+        <p class="bilgi-notu" id="bilgiNotu">* Sürpriz butonu şarkı tamamen bittiğinde aktif olur.</p>
+    </div>
 
-pl.onclick=function(){
-  if(a.paused){
-    msg('Yükleniyor…');
-    var p=a.play();
-    if(p&&p.catch)p.catch(function(){msg('Şarkı başlatılamadı, tekrar dene')});
-  }else{a.pause()}
-};
-a.onplaying=function(){pl.textContent='⏸';if(!done)msg('Sürpriz butonu şarkı bitince aktif olacak 💜')};
-a.onpause=function(){pl.textContent='▶'};
-a.onwaiting=function(){msg('Yükleniyor…')};
-a.onloadedmetadata=function(){d.textContent=t(a.duration)};
-a.ontimeupdate=function(){
-  if(a.duration)f.style.width=(a.currentTime/a.duration*100)+'%';
-  c.textContent=t(a.currentTime);
-};
-a.onended=function(){
-  done=true;pl.textContent='▶';
-  su.disabled=false;su.className='sur on';
-  msg('Şarkı bitti, sürpriz hazır! 🎉');
-};
-a.onerror=function(){msg('Şarkı yüklenemedi, sayfayı yenileyip tekrar dene')};
-g('rs').onclick=function(){a.pause();a.currentTime=0;f.style.width='0';c.textContent='0:00'};
-v.oninput=function(){a.volume=+v.value;a.muted=false;mu.textContent=a.volume===0?'🔇':'🔊'};
-mu.onclick=function(){a.muted=!a.muted;mu.textContent=a.muted?'🔇':'🔊'};
+    <!-- Gizli Ses Oynatıcı (Otomatik başlamaz) -->
+    <audio id="muzik" src="sarki.mp3" preload="metadata"></audio>
 
-su.onclick=function(){
-  if(!done)return;
-  a.pause();ov.className='on';
-  var p=vd.play();if(p&&p.catch)p.catch(function(){});
-};
-g('x').onclick=function(){vd.pause();ov.className=''};
-})();
-</script>
+    <!-- Video Ekranı -->
+    <div class="video-pencere" id="videoPencere">
+        <video id="surprizVideo" src="video.mp4" controls playsinline preload="none"></video>
+        <button class="kapat-btn" id="kapatBtn">Kapat</button>
+    </div>
+
+    <script>
+        const muzik = document.getElementById('muzik');
+        const oynatDurdurBtn = document.getElementById('oynatDurdurBtn');
+        const ilerlemeCubugu = document.getElementById('ilerlemeCubugu');
+        const sesCubugu = document.getElementById('sesCubugu');
+        const gecenSure = document.getElementById('gecenSure');
+        const toplamSure = document.getElementById('toplamSure');
+        const surprizBtn = document.getElementById('surprizBtn');
+        const bilgiNotu = document.getElementById('bilgiNotu');
+        const videoPencere = document.getElementById('videoPencere');
+        const surprizVideo = document.getElementById('surprizVideo');
+        const kapatBtn = document.getElementById('kapatBtn');
+
+        // Saniyeyi 0:00 formatına çevirme
+        function sureFormatla(saniye) {
+            if (isNaN(saniye)) return "0:00";
+            const dk = Math.floor(saniye / 60);
+            const sn = Math.floor(saniye % 60);
+            return dk + ":" + (sn < 10 ? "0" : "") + sn;
+        }
+
+        // Şarkı süresi yüklendiğinde toplam süreyi yaz
+        muzik.addEventListener('loadedmetadata', () => {
+            toplamSure.textContent = sureFormatla(muzik.duration);
+        });
+
+        // Başlat / Durdur butonu
+        oynatDurdurBtn.addEventListener('click', () => {
+            if (muzik.paused) {
+                muzik.play();
+                oynatDurdurBtn.textContent = "⏸ Durdur";
+            } else {
+                muzik.pause();
+                oynatDurdurBtn.textContent = "▶ Devam Et";
+            }
+        });
+
+        // Şarkı ilerledikçe çubuğu güncelle
+        muzik.addEventListener('timeupdate', () => {
+            if (muzik.duration) {
+                ilerlemeCubugu.value = (muzik.currentTime / muzik.duration) * 100;
+                gecenSure.textContent = sureFormatla(muzik.currentTime);
+            }
+        });
+
+        // İlerleme çubuğundan şarkıyı sarma
+        ilerlemeCubugu.addEventListener('input', () => {
+            if (muzik.duration) {
+                muzik.currentTime = (ilerlemeCubugu.value / 100) * muzik.duration;
+            }
+        });
+
+        // Ses seviyesi ayarı
+        sesCubugu.addEventListener('input', () => {
+            muzik.volume = sesCubugu.value;
+        });
+
+        // Şarkı bittiğinde Sürpriz butonunu aç
+        muzik.addEventListener('ended', () => {
+            oynatDurdurBtn.textContent = "↻ Tekrar Dinle";
+            surprizBtn.disabled = false;
+            surprizBtn.classList.add('aktif');
+            surprizBtn.textContent = "🎁 Sürprizi Aç";
+            bilgiNotu.textContent = "Sürpriz hazır! Görmek için yukarıdaki butona dokun.";
+            bilgiNotu.style.color = "#ff758c";
+        });
+
+        // Sürpriz butonuna tıklanınca videoyu aç
+        surprizBtn.addEventListener('click', () => {
+            if (!surprizBtn.disabled) {
+                muzik.pause();
+                videoPencere.style.display = "flex";
+                surprizVideo.play();
+            }
+        });
+
+        // Videoyu kapatma
+        kapatBtn.addEventListener('click', () => {
+            surprizVideo.pause();
+            videoPencere.style.display = "none";
+        });
+    </script>
+
 </body>
 </html>
