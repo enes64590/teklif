@@ -56,8 +56,21 @@ var $=function(i){return document.getElementById(i)};
 var au=$('au'),play=$('play'),fill=$('fill'),cur=$('cur'),dur=$('dur'),sur=$('sur'),note=$('note'),
     vid=$('vid'),ov=$('ov'),vol=$('vol'),mute=$('mute'),done=false;
 function f(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
-play.onclick=function(){au.paused?au.play():au.pause()};
-au.onplay=function(){play.textContent='⏸'};
+var tried=false,SRC=au.getAttribute('src');
+function fallback(again){
+  if(tried)return;tried=true;
+  note.textContent='Şarkı hazırlanıyor...';
+  fetch(SRC).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+    au.src=URL.createObjectURL(b);au.load();
+    note.textContent='Hazır, tekrar ▶ tuşuna bas 💜';
+    var p=au.play();if(p&&p.catch)p.catch(function(){});
+  }).catch(function(){note.textContent='Şarkı yüklenemedi, sayfayı yenileyip tekrar dene.'});
+}
+au.onerror=function(){fallback()};
+play.onclick=function(){
+  if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){fallback()})}
+  else au.pause()};
+au.onplay=function(){play.textContent='⏸';if(!done)note.textContent='Sürpriz butonu şarkı bitince aktif olacak 💜'};
 au.onpause=function(){play.textContent='▶'};
 au.onloadedmetadata=function(){dur.textContent=f(au.duration)};
 au.ontimeupdate=function(){
